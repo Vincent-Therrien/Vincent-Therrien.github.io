@@ -4,58 +4,75 @@ The biggest force at play in the history of software has been **laziness**. You'
 engineers finding ways to make their job easier than making better programs, and the results are
 fascinating.
 
-Exhibit one: the Electron framework. Making cross-platform applications has long been a black hole
-of frustration because you have to use different tools for each platforms, and those tools can be
-outdated and not very efficient. In 2008, Github wanted to make a modern text editor called Atom.
-They wanted as many people as possible to contribute to it, so they picked Javascript, a programming
-language used to make Web pages [1]. It's very popular; a lot of people would be able to use it to
-write plugins for Atom, but a problem was you couldn't even run Javascript on desktops; it only
-worked in browsers. Github had the idea to package essentially a Web browser and run Atom on top of
-it [2]. That uses way more RAM and CPU than native programs, but it means you can reuse the features
-of the underlying Web engine instead of paying people to reimplement them, and developers outside of
-Github would have an easier time contributing to that project; for those reasons, several companies
-adopted the same approach [3]. What I'm getting at is: there are stronger incentives to reduce the
-cost of developing software than running it. Github doesn't pay for the RAM and the electricity of
-their users, so they would not lose money if Atom used more memory and CPU. And users wanted an easy
-way to tailor the editor to their needs; Javascript plugins do it better than dynamic linked
-libraries. Software bloat is not an objectively good or bad thing, it's just the consequence of
-whatever the people making the software prioritize. Besides, the number of transistors on chips
-doubles every two years, so even if programs become increasingly unoptimized, hardware improvements
-compensate anyways [4].
+Exhibit one: the Electron framework. Have you considered that building a text editor and running it
+on your computer is just too straightforward, and that it would be better to repackage an entire Web
+browser and run your text editor on top of it instead? That's the idea behind Electron: Github
+wanted to make a text editor that would make it easy to build plugins, that way the community would
+add features to their editor for free, without anyone getting paid. Github settled on JavaScript, a
+programming language mostly used to make Web pages at the time [1]. It didn't make much sense for a
+desktop application because it couldn't run natively on a computer but it's widely used and quick to
+pick up [2]. Many people would be able to use it, so Github settled on the very elegant solution to
+bundle a browser that eats up your RAM and CPU just to save on development cost; sorry, to invest in
+developer experience. The plan was to use this approach only for Github's text editor, but that
+morphed into a full framework and spawned a plague of similarly inefficient software [3]. We didn't
+end up here by mistake, it's a combination of two factors:
 
-And that's how "software is getting slower more rapidly than hardware becomes faster" [5]. Has been
-the case since the 90s at least, according to Wirth. But I believe that is fundamentally changing as
-I'm recording this.
+- on the hardware side, computers have become vastly more efficient over time; and
+- on the software side, consumers want more features and customization while developers want to cut
+  costs.
+
+So often the first thing that goes out the window in software development is performance, because
+good hardware makes up for poor optimization [4], and that's why "software is getting slower more
+rapidly than hardware becomes faster" [5]. It's totally realistic to have software that starts fast
+and doesn't swallow your RAM, and in fact this does happen; developers from the original Electron
+team at Github made a new editor without an abstraction tower of madness that works great. It's not
+yet as popular as the Microsoft monster and we're wishing the best to its plugins, but I'm
+definitely noticing a waxing interest for more efficient software.
 
 
 ## Reason 1: Development Costs Decrease
 
-The first reason is that the cost of software development is changing fast.
+The first reason is that the cost of software development is decreasing.
+
+A lot of projects benefit from rewrites because they let developers remove abstraction overhead. For
+example, Kafka is an event streaming platform that uses the Java virtual machine [6], which incurs
+some performance loss. Another team made a competing platform called Redpanda with a revamped
+architecture and code written in C++ [7]. It's also compatible with Kafka as a drop-in
+replacement. But despite much higher performance [8], Redpanda has not replaced Kafka, possibly
+because it doesn't interoperate as well with the existing ecosystem. That often happens, a shiny new
+project gets rid of the rot in its predecessor and achieves better speed, but its predecessor
+remains dominant because people actually like the rot [9]. So you might be hesitant to invest effort
+into rewriting a codebase when inertia will keep favoring the old alternative. You'll be less
+hesitant if the amount of effort drops.
 
 In 2020, Shopify announced it would build all of its new mobile apps with React Native instead of
-platform-specific tools for Android and iOS [6]. This is based on the same philosophy as the
+platform-specific tools for Android and iOS [10]. This is based on the same philosophy as the
 Electron framework: a technology originally developed for Web applications is applied to another
 context with the goal of facilitating cross-platform development. React Native is a completely
 different beast than Electron, but they both promise to reduce maintenance cost, and as late as
-January 2025, Shopify was convinced that was the best approach [7]. Yet, in September 2026, they
-pulled a 180 and decided to go back to native [8]. React has not become suddenly worse within that
+January 2025, Shopify was convinced that was the best approach [11]. Yet, in September 2026, they
+pulled a 180 and decided to go back to native [12]. React has not become suddenly worse within that
 time, it's just that, according to experiments conducted by Shopify, coding agents can now translate
 code across platforms efficiently. The whole point of React Native is you get a shared
 implementation instead of platform-specific ones, but you have to sacrifice performance because of
 abstraction overhead. If coding agents can write native implementations at a small enough cost, the
-benefit of React Native decrease, and, in the case of Shopify, that's enough to drop it.
+benefits of React Native decrease, and, in the case of Shopify, that can motivate removing a level
+of abstraction.
+
+And it seems like agents are pretty good when you want to translate an existing codebase or reverse
+engineer it [13], so rewrites and migrations will only get faster and cheaper. That dissipates the
+main driver of Wirth's law, but there are other reasons why things are changing.
 
 
 ## Reason 2: Energy Costs Increase
 
-The second reason Wirth's law is changing is that the cost of running software changes.
+The second one is that the cost of running software is increasing.
 
 In 2010, data centers were becoming more common to meet the demands of, you know, every single
 aspect of the economy getting digitalized. Some people got curious about the amount of electricity
 they would need. If we double the amount of data centers, would they not consume twice as much?
-
 Well, between 2010 and 2018, the number of compute instances in data centers rose by 550% while
-their electricity consumption rose by 6% [paper]. And that's because virtualization increased
+their electricity consumption rose by 6% [14]. And that's because virtualization increased
 efficiency. In a classical setup, one physical computer runs one application, like serving up a Web
 page or processing transactions of some sort. If that application sits idle, you're wasting most of
 the computer's resources. The solution was to run fake computers inside of real computers. You can
@@ -82,15 +99,16 @@ Rust vs others
 
 Docker vs VM
 
-Transcompiler (typescript / Javascript)
-
 Killing OOP - cache concerns
 
 - [paper] Recalibrating global data center energy-use estimates
 - [top] https://www.science.org/doi/10.1126/science.aam9744 *****
 
 
-## Reason 3: The Social Side of Things
+## Reason 3: The Human Side of Things
+
+// 1. communities are better at organizing and communicating (Python)
+// 2. more concerns about coordination overhead (e.g. Shopify cut bureaucracy and meetings)
 
 "Rewrite it in Rust" is basically a meme at this point, but rebuilding software is not a panacea.
 Some projects, like Redpanda, invested a ton of effort in a full rewrites but got mixed results. In
@@ -107,7 +125,7 @@ language like C [8].
 So there was no strong push to address those limitations, but the community gradually woke up from
 years of poor improvisation and adopted official standards to configure projects more brainfully.
 It's an unglamorous job; it doesn't bring new features to the language, but it did enable new tools
-to resolve dependencies much faster. And contrarily to established tools, new ones don't need to
+to resolve dependencies much faster. And contrary to established tools, new ones don't need to
 keep supporting backward compatibility; they are free to drop slow features and aggressively
 implement new optimizations that might break edge cases. They are also free to get written in Rust,
 like uv. That's basically a meme at this point, people point at Rust as if it is solving all the
@@ -150,25 +168,6 @@ its DNS, that is, the program that resolves Website addresses into IP addresses,
 with 43 % faster insert time. That didn't need an entire rewrite. And in other cases, going the
 other way is actually the best thing to do.
 
-SQLite / DuckDB
-
-
-# Jokes
-
-- Water walk by John Cage
-- Roller coaster tycoon for weirdoes
-- toilette dans Parasite
-- Let smart people implement Vulkan and let dumb people use it
-- Rust: we are not a cult. Rust people:
-  - Taylor Swift concert
-- "Everything sucks" applies to every facets of existence except like the old Sailor Moon anime
-- Pokemon brilliant pearl reused the same code
-- The Odyssey thesis statement VS Web tech
-
-- https://danluu.com/input-lag/
-- https://en.wikipedia.org/wiki/Software_bloat#Examples
-- https://en.wikipedia.org/wiki/Moore's_law
-- https://xkcd.com/1987/
 
 
 # References
@@ -184,31 +183,41 @@ SQLite / DuckDB
   - https://www.tomshardware.com/tech-industry/semiconductors/intels-ceo-says-moores-law-is-slowing-to-a-three-year-cadence-but-its-not-dead-yet
   - https://www.eetimes.com/the-impact-of-the-end-of-moores-law-on-the-ai-gold-rush/
 - [5] https://www.computer.org/csdl/magazine/co/1995/02/r2064/13rRUwInv7E
-- [6] https://shopify.engineering/react-native-future-mobile-shopify
-- [7] https://shopify.engineering/five-years-of-react-native-at-shopify
-- [8] https://shopify.engineering/back-to-native
+- [6] https://github.com/redpanda-data/redpanda
+- [7] https://github.com/redpanda-data/redpanda
+- [8] https://www.redpanda.com/blog/redpanda-vs-kafka-performance-benchmark
+- [9] Examples:
+  - https://github.com/duckdb/duckdb <-> SQLite
+  - https://zed.dev/ <-> VS Code
+  - https://marimo.io/ <-> Jupyter
+  - https://pola.rs/ <-> Pandas
+  - https://docs.astral.sh/ty/ <-> mypy
+  - https://docs.astral.sh/ruff/ <-> pylint
+- [10] https://shopify.engineering/react-native-future-mobile-shopify
+- [11] https://shopify.engineering/five-years-of-react-native-at-shopify
+- [12] https://shopify.engineering/back-to-native
+- [13] Reverse Engineer Anything
+- [14] Recalibrating global data center energy-use estimates
 
 
 
+# Jokes
 
+- Water walk by John Cage
+- Roller coaster tycoon for weirdoes
+- toilette dans Parasite
+- Let smart people implement Vulkan and let dumb people use it
+- Rust: we are not a cult. Rust people:
+  - Taylor Swift concert
+- "Everything sucks" applies to every facets of existence except like the old Sailor Moon anime
+- Pokemon brilliant pearl reused the same code
+- The Odyssey thesis statement VS Web tech
+- Gohma laying eggs -> electron spawning other stuff
 
-- [1] https://danluu.com/input-lag/
-- [2] https://www.infoworld.com/article/2331126/fat-fatter-fattest-microsoft-s-kings-of-bloat.html
-- [3] https://laptopretrospective.com/laptops/wirths-law-and-the-story-of-fatware/
-- [4] https://www.computer.org/csdl/magazine/co/1995/02/r2064/13rRUwInv7E
-- [5] Moore's law
-- [6] pip dependency resolution: https://dublog.net/blog/so-many-python-package-managers/
-- [7] uv optimizations: https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
-- [8] languages
-- [9] pylint -> Ruff
-- [10] mypy -> ty
-- [11] pandas -> polars
-- [12] jupyter -> marimo
-- [13] electron / node.js editors
-- [14] zed
-  - https://web.archive.org/web/20220805204227/https://zed.dev/tech
-- [Atom] https://www.wired.com/2015/06/github-atoms-code-editor-nerds-take-universe/
-- Cloudflare: https://blog.cloudflare.com/dns-cache-memory-optimization-1111/
+- https://danluu.com/input-lag/
+- https://en.wikipedia.org/wiki/Software_bloat#Examples
+- https://en.wikipedia.org/wiki/Moore's_law
+- https://xkcd.com/1987/
 
 
 ## Scratchpad
@@ -219,3 +228,12 @@ screen, has not changed much [1]. The same happens with Microsoft Office: the pr
 with new versions, but computers get faster at the same time; things balance out and the product
 remains equally bad over time [2] [3]. In short, "software is getting slower more rapidly than
 hardware becomes faster" [4].
+
+- [1] https://danluu.com/input-lag/
+- [2] https://www.infoworld.com/article/2331126/fat-fatter-fattest-microsoft-s-kings-of-bloat.html
+- [3] https://laptopretrospective.com/laptops/wirths-law-and-the-story-of-fatware/
+- [4] https://www.computer.org/csdl/magazine/co/1995/02/r2064/13rRUwInv7E
+- [5] Moore's law
+- [6] pip dependency resolution: https://dublog.net/blog/so-many-python-package-managers/
+- [7] uv optimizations: https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
+- Cloudflare: https://blog.cloudflare.com/dns-cache-memory-optimization-1111/
