@@ -6,27 +6,29 @@ fascinating.
 
 Exhibit one: the Electron framework. Have you considered that building a native text editor is too
 straightforward, and that it would be better to repackage an entire Web browser and run your text
-editor on top of it instead? That's the idea behind Electron: Github wanted to make a text editor in
-which it would be easy to build plugins, that way the community would add features to their editor
-for free, without anyone getting paid. Github selected JavaScript for this, a programming language
-mostly used to make Web pages at the time [1]. It didn't make much sense for a desktop application
-because it couldn't run natively on a computer but it's widely known [2]; many people would be able
-to use it, so Github settled on the very elegant solution to bundle a browser that eats up your RAM
-and CPU just to save on development cost; sorry, to invest in developer experience. The plan
-original plan was to use this approach only for Atom, Github's text editor, but that morphed into a
-full framework that spawned a plague of similarly inefficient software [3]. We didn't end up in that
-mess by mistake, it's a combination of two factors:
+editor on top of it instead? That's the idea behind Electron: Github wanted to make a text editor
+that would be easy to modify with custom plugins, that way developers would add features to their
+editor without getting paid. Github selected JavaScript to make this. It's a programming language at
+the time mostly used to make Web pages [1] and it didn't make much sense for a desktop application
+because it couldn't run natively on a computer. But it's widely known [2]; many people would be able
+to use it, so Github settled on the very elegant solution to run it atop a pseudo Web browser that
+eats up your RAM and CPU just to save on development cost; sorry, to invest in developer experience.
+The original plan was to use this approach only for Atom, Github's text editor, but the experiment
+morphed into the Electron framework, which spawned a plague of similarly inefficient software [3].
+And that's just the tip of the Eisberg, plenty of software is nothing but a horribly inefficient
+hack job wrapped in a semi-coherent UI. And we didn't end up in that mess by mistake, it's a
+combination of two factors:
 
 - on the hardware side, computers have become vastly more efficient over time; and
-- on the software side, consumers want more features and customization while developers want to cut
-  costs.
+- on the software side, there's pressure to add more features and customization while developers
+  need to cut costs.
 
 So often, the first thing that goes out the window in software development is performance, because
-good hardware will eventually make up for poor optimization [4], and that's why "software is getting
-slower more rapidly than hardware becomes faster" [5]. It's totally realistic to have good,
-non-bloated software, in fact, the developers from the original Electron team at Github made a new
-editor without much abstraction that works great. It's not yet as popular as the editor backed by
-Microsoft, but I'm definitely noticing a waxing interest for more efficient software.
+better hardware can make up for poor optimization [4], and that's why "software is getting slower
+more rapidly than hardware becomes faster" [5]. It's totally realistic to have good, non-bloated
+software, in fact, the developers from the original Electron team at Github made a new editor with
+minimal abstraction overhead. It works great, it's not yet as popular as the editor backed by
+Microsoft, but I'm definitely noticing a waxing interest for that kind software.
 
 
 ## Reason 1: Development Costs Decrease
@@ -34,25 +36,34 @@ Microsoft, but I'm definitely noticing a waxing interest for more efficient soft
 The first reason for that is the cost of software development is decreasing.
 
 In 2020, Shopify announced it would build all of its new mobile apps with React Native instead of
-platform-specific tools for Android and iOS [6]. This is the same philosophy that underpins the
-Electron framework: instead of developing platform-specific codebases to target multiple systems,
-you build one codebase and run it on top of a bloated Web engine to make it cross-platform. Shopify
-was getting tired of maintaining code for separate platforms, and as late as January 2025, they were
-convinced that React Native was the best approach [7]. Yet, in September 2026, they pulled a 180 and
-decided to go back to native development. React has not become suddenly worse within that time, it's
-just that, according to experiments conducted by Shopify, coding agents can now translate code
-across platforms efficiently. The whole point of React Native is to get one shared implementation
-instead of many, at the cost of abstraction overhead and decreased performance. But if coding agents
-write native implementations, the benefits evaporate, and, in the case of Shopify, that motivated
+platform-specific tools for Android and iOS [6]. React Native is based on the same philosophy that
+underpins the Electron framework: instead of developing platform-specific codebases to target
+multiple systems, you build one codebase and run it on top of bloated Web engines to get a
+cross-platform program. Shopify was getting tired of maintaining codebases for separate platforms,
+and as late as January 2025, they were convinced that React Native was the best solution to make
+development more efficient [7]. Yet, in September 2026, they pulled a 180 and decided to go back to
+native development. React Native has not become suddenly worse within that time, it's just that,
+according to experiments conducted by Shopify, coding agents can now translate code across platforms
+efficiently. The whole point of React Native is to get one shared implementation instead of many, at
+the cost of abstraction overhead and decreased performance. But if coding agents write native
+implementations directly, the benefits evaporate, and, in the case of Shopify, that motivated
 removal of React Native [8].
 
 Getting rid of abstraction layers to have more optimized software has been a thing for a long time.
-Redpanda was made as a replacement of Kafka, and it's based on C++ instead of Java to achieve better
-performance [9]. I could also name drop DuckDB [10], polars [11], Ruff [12], marimo [13]. More
-recently, programs are getting implemented with AI to clean up the spyware in smart TVs or make a
-Spotify client that doesn't crash a laptop [14]. AI didn't make those things possible, a person with
-a ton of free time could have made those things in 2018, but it would have taken so long that most
-people never even thought of that.
+For example, Kafka is an event streaming platform that uses the Java virtual machine. Back in the
+90s, the JVM was a really futuristic way to make cross-platform software, but essentially everyone
+now finds it slow and cumbersome. It persists for the same reason as COBOL; to maintain legacy
+projects. So, Redpanda was made as a replacement of Kafka, and it's based on C++ instead of Java to
+achieve better performance [9]. I could also name drop DuckDB [10], polars [11], Ruff [12], marimo
+[13]. More recently, people make coding agents clean up the spyware in smart TVs or make a Spotify
+client that doesn't crash a laptop [14]. AI didn't make those things possible, a person with a ton
+of free time could have pulled all those things off in 2018, but that would have taken so long most
+people did not see the point of doing it.
+
+The biggest counterweight to more rapidly implemented software is inertia. In all the new shiny
+projects I shared, the original implementations remain more used than their successors because
+there's a risk of breaking dependency if consumers switch them. Adoption is slow and gradual, and
+it's even worse in collaborative projects. PYTHON UV
 
 
 
