@@ -5,30 +5,31 @@ engineers finding ways to make their job easier than making better programs, and
 fascinating.
 
 Exhibit one: the Electron framework. Have you considered that building a native text editor is too
-straightforward, and that it would be better to repackage an entire Web browser and run your text
-editor on top of it instead? That's the idea behind Electron: Github wanted to make a text editor
-that would be easy to modify with custom plugins, that way developers would add features to their
-editor without getting paid. Github selected JavaScript to make this. It's a programming language at
-the time mostly used to make Web pages [1] and it didn't make much sense for a desktop application
-because it couldn't run natively on a computer. But it's widely known [2]; many people would be able
-to use it, so Github settled on the very elegant solution to run it atop a pseudo Web browser that
-eats up your RAM and CPU just to save on development cost; sorry, to invest in developer experience.
-The original plan was to use this approach only for Atom, Github's text editor, but the experiment
-morphed into the Electron framework, which spawned a plague of similarly inefficient software [3].
-And that's just the tip of the Eisberg, plenty of software is nothing but a horribly inefficient
-hack job wrapped in a semi-coherent UI. And we didn't end up in that mess by mistake, it's a
-combination of two factors:
+straightforward, and that it would be better to run it on top of an entire Web browser instead?
+That's the idea behind Electron: Github wanted to make a text editor that would be easy to modify
+with custom plugins, that way unaffiliated developers would add features to their editor without
+getting paid. Github selected JavaScript to make this. It's a programming language at the time
+mostly used to make Web pages [1] so it didn't make much sense for a desktop application because it
+couldn't run natively on computers. But it's widely known [2]; many people would be able to use it,
+so Github settled on the very elegant solution to run it atop a pseudo Web browser that eats up your
+RAM and CPU just to save on development cost; sorry, to invest in developer experience. The original
+plan was to use this approach only for Atom, that is, Github's text editor, but the experiment
+morphed into the Electron framework, which itself spawned a plague of similarly inefficient software
+[3]. And that's just the tip of the Eisberg, plenty of software looks good on the outside, but when
+you check how it's implemented you realize just how much of a terribly inefficient hack job it is
+behind the scene. We didn't end up in that mess by mistake, it's a combination of two factors:
 
 - on the hardware side, computers have become vastly more efficient over time; and
 - on the software side, there's pressure to add more features and customization while developers
   need to cut costs.
 
 So often, the first thing that goes out the window in software development is performance, because
-better hardware can make up for poor optimization [4], and that's why "software is getting slower
-more rapidly than hardware becomes faster" [5]. It's totally realistic to have good, non-bloated
-software, in fact, the developers from the original Electron team at Github made a new editor with
+better hardware makes up for poor optimization [4], and that's how "software is getting slower more
+rapidly than hardware becomes faster" [5]. It's totally realistic to have good, non-bloated
+software. In fact, the developers from the original Electron team at Github made a new editor with
 minimal abstraction overhead. It works great, it's not yet as popular as the editor backed by
-Microsoft, but I'm definitely noticing a waxing interest for that kind software.
+Microsoft, and there are not yet as many features and plugins, but I'm definitely noticing a waxing
+interest for leaner, better built software.
 
 
 ## Reason 1: Development Costs Decrease
@@ -38,49 +39,42 @@ The first reason for that is the cost of software development is decreasing.
 In 2020, Shopify announced it would build all of its new mobile apps with React Native instead of
 platform-specific tools for Android and iOS [6]. React Native is based on the same philosophy that
 underpins the Electron framework: instead of developing platform-specific codebases to target
-multiple systems, you build one codebase and run it on top of bloated Web engines to get a
-cross-platform program. Shopify was getting tired of maintaining codebases for separate platforms,
-and as late as January 2025, they were convinced that React Native was the best solution to make
-development more efficient [7]. Yet, in September 2026, they pulled a 180 and decided to go back to
-native development. React Native has not become suddenly worse within that time, it's just that,
-according to experiments conducted by Shopify, coding agents can now translate code across platforms
-efficiently. The whole point of React Native is to get one shared implementation instead of many, at
-the cost of abstraction overhead and decreased performance. But if coding agents write native
-implementations directly, the benefits evaporate, and, in the case of Shopify, that motivated
-removal of React Native [8].
+multiple systems, you build one codebase and run it on top of platform-specific Web engines. Shopify
+was getting tired of maintaining codebases for separate platforms, so around 2020 they switched to
+React native. As late as January 2025, they were convinced that React Native was the best solution
+to make development more efficient [7]. Yet, in September 2026, they pulled a 180 and decided to go
+back to native development. React Native has not become suddenly worse within that time, it's just
+that, according to experiments conducted by Shopify, coding agents can now translate code across
+platforms efficiently. The whole point of React Native is to get one shared implementation instead
+of many. That saves development time at the cost of abstraction overhead and decreased performance.
+But if coding agents write native implementations rapidly, the benefits evaporate, and, in the case
+of Shopify, that motivated removal of React Native [8].
 
 Getting rid of abstraction layers to have more optimized software has been a thing for a long time.
 For example, Kafka is an event streaming platform that uses the Java virtual machine. Back in the
 90s, the JVM was a really futuristic way to make cross-platform software, but essentially everyone
-now finds it slow and cumbersome. It persists for the same reason as COBOL; to maintain legacy
-projects. So, Redpanda was made as a replacement of Kafka, and it's based on C++ instead of Java to
-achieve better performance [9]. I could also name drop DuckDB [10], polars [11], Ruff [12], marimo
-[13]. More recently, people make coding agents clean up the spyware in smart TVs or make a Spotify
-client that doesn't crash a laptop [14]. AI didn't make those things possible, a person with a ton
-of free time could have pulled all those things off in 2018, but that would have taken so long most
-people did not see the point of doing it.
+now finds it slow and cumbersome. It lingers around for the same reason as COBOL does; to maintain
+legacy projects. So, Redpanda was made as a replacement of Kafka. It's based on C++ instead of Java
+to achieve better performance [9]. I could also name drop DuckDB [10], polars [11], Ruff [12],
+marimo [13]. All these projects try to preserve the same features as older software while achieving
+better performance. More recently, people make coding agents clean up the spyware in smart TVs or
+make a Spotify client that doesn't crash a laptop [14]. AI did not make those things possible, a
+person with a ton of free time could have pulled all those things off in 2018, but that would have
+taken so long most people did not see the point of doing it.
 
 The biggest counterweight to more rapidly implemented software is inertia. In all the new shiny
 projects I shared, the original implementations remain more used than their successors because
 there's a risk of breaking dependency if consumers switch them. Adoption is slow and gradual, and
-it's even worse in collaborative projects. PYTHON UV
-
-
-
-A lot of projects benefit from rewrites because they let developers remove abstraction overhead. For
-example, Kafka is an event streaming platform that uses the Java virtual machine [6], which incurs
-some performance loss. Another team made a competing platform called Redpanda with a revamped
-architecture and code written in C++ [7]. It's also compatible with Kafka as a drop-in
-replacement. But despite much higher performance [8], Redpanda has not replaced Kafka, possibly
-because it doesn't interoperate as well with the existing ecosystem. That often happens, a shiny new
-project gets rid of the rot in its predecessor and achieves better speed, but its predecessor
-remains dominant because people actually like the rot [9]. So you might be hesitant to invest effort
-into rewriting a codebase when inertia will keep favoring the old alternative. You'll be less
-hesitant if the amount of effort drops.
-
-And it seems like agents are pretty good when you want to translate an existing codebase or reverse
-engineer it [13], so rewrites and migrations will only get faster and cheaper. That dissipates the
-main driver of Wirth's law, but there are other reasons why things are changing.
+it's even worse in collaborative projects; for example, dependency management in Python. That
+language started out as a scripting tool with basically no support to install additional packages,
+so the community improvised an impressive variety of tools to fill the void. There was not one
+correct way for a package to list its own dependencies, and that caused a lot of headaches, for
+instance you'd have to download entire packages to check their dependencies instead of just looking
+up metadata on a public index. The community eventually reached a consensus to adopt this as a
+standard, and that enable more optimizations. I've often seen people point at uv, a Python package
+manager, and say it's fast because it's written in Rust, but the Rust rewrite is not what is driving
+most of the performance gain. The real inefficiencies were in bad software decisions everyone was
+aware of, but which were hard to fix because everyone had to agree on how to fix them [15].
 
 
 ## Reason 2: Energy Costs Increase
@@ -211,6 +205,7 @@ other way is actually the best thing to do.
 - [12] https://docs.astral.sh/ruff/
 - [13] https://marimo.io/
 - [14]
+- [15] https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
 
 
 
