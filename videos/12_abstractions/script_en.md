@@ -118,45 +118,11 @@ Killing OOP - cache concerns
 - [top] https://www.science.org/doi/10.1126/science.aam9744 *****
 
 
-## Reason 3: The Human Side of Things
-
-// 1. communities are better at organizing and communicating (Python)
-// 2. more concerns about coordination overhead (e.g. Shopify cut bureaucracy and meetings)
-
-"Rewrite it in Rust" is basically a meme at this point, but rebuilding software is not a panacea.
-Some projects, like Redpanda, invested a ton of effort in a full rewrites but got mixed results. In
-other cases, "just rewriting" a codebase is really hard. Python started off as a scripting tool with
-little support for things like packages installation and distribution, so people incrementally
-developed tools to do that but without much cohesive vision. For example, the public index to upload
-packages didn't enforce a standardized way to describe metadata, which heavily complicated
-dependency resolution. The ecosystem was riddled with other inefficiencies that accumulated over
-decades [7]. It was bothersome, but people didn't want to fix them out of fear of breaking existing
-features and because they didn't see that much benefit in accelerating a language that is anyways
-not used for high performance. After all, pure Python is several times slower than a compiled
-language like C [8].
-
-So there was no strong push to address those limitations, but the community gradually woke up from
-years of poor improvisation and adopted official standards to configure projects more brainfully.
-It's an unglamorous job; it doesn't bring new features to the language, but it did enable new tools
-to resolve dependencies much faster. And contrary to established tools, new ones don't need to
-keep supporting backward compatibility; they are free to drop slow features and aggressively
-implement new optimizations that might break edge cases. They are also free to get written in Rust,
-like uv. That's basically a meme at this point, people point at Rust as if it is solving all the
-problems, and while it is true that it's faster than pure Python, most issues in this case were
-solved by standards and better algorithms that could have been implemented in any language. The hard
-part was building consensus among users.
-
 
 ## Reason 4: Moore's Law's Death
 
 Perhaps the most profound reason Wirth's law as we know it is changing is that its hardware
 counterpart doesn't really hold anymore.
-
-
-
-
-
-
 
 Well, things are changing fast. The limitations that determined how software has evolved for the
 last decades are fundamentally changing
@@ -209,7 +175,6 @@ other way is actually the best thing to do.
 
 
 
-- [13] Reverse Engineer Anything
 - [14] Recalibrating global data center energy-use estimates
 
 
@@ -232,22 +197,3 @@ other way is actually the best thing to do.
 - https://en.wikipedia.org/wiki/Software_bloat#Examples
 - https://en.wikipedia.org/wiki/Moore's_law
 - https://xkcd.com/1987/
-
-
-## Scratchpad
-
-Exhibit one: computers have become more powerful by orders of magnitude since the 70s, yet their
-response latency, that is, the time between pressing a key and seeing the corresponding character on
-screen, has not changed much [1]. The same happens with Microsoft Office: the program becomes slower
-with new versions, but computers get faster at the same time; things balance out and the product
-remains equally bad over time [2] [3]. In short, "software is getting slower more rapidly than
-hardware becomes faster" [4].
-
-- [1] https://danluu.com/input-lag/
-- [2] https://www.infoworld.com/article/2331126/fat-fatter-fattest-microsoft-s-kings-of-bloat.html
-- [3] https://laptopretrospective.com/laptops/wirths-law-and-the-story-of-fatware/
-- [4] https://www.computer.org/csdl/magazine/co/1995/02/r2064/13rRUwInv7E
-- [5] Moore's law
-- [6] pip dependency resolution: https://dublog.net/blog/so-many-python-package-managers/
-- [7] uv optimizations: https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
-- Cloudflare: https://blog.cloudflare.com/dns-cache-memory-optimization-1111/
