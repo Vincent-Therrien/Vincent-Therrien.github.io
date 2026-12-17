@@ -64,22 +64,21 @@ taken so long most people did not see the point of doing it.
 
 The biggest counterweight to more rapidly implemented software is inertia. In all the new shiny
 projects I shared, the original implementations remain more used than their successors because
-there's a risk of breaking dependency if consumers switch them. Adoption is slow and gradual, and
-it's even worse in collaborative projects; for example, dependency management in Python. That
-language started out as a scripting tool with basically no support to install additional packages,
-so the community improvised an impressive variety of tools to fill the void. There was not one
-correct way for a package to list its own dependencies, and that caused a lot of headaches, for
-instance you'd have to download entire packages to check their dependencies instead of just looking
-up metadata on a public index. The community eventually reached a consensus to adopt this as a
-standard, and that enable more optimizations. I've often seen people point at uv, a Python package
-manager, and say it's fast because it's written in Rust, but the Rust rewrite is not what is driving
-most of the performance gain. The real inefficiencies were in bad software decisions everyone was
-aware of, but which were hard to fix because everyone had to agree on how to fix them [15].
+there's a risk of breaking something when switching up dependencies. Adoption is slow and gradual,
+and it's even worse in collaborative projects; like dependency management in Python. That language
+started out as a scripting tool with essentially no support for installing additional packages, so
+the community improvised a variety of tools to fill the void, and they didn't work well together.
+Things are better now because the community took literal years to reach a consensus on how to manage
+dependencies and then enforce it. Rust re-implementations definitely run faster than pure Python
+tools, but often real performance boosts require aligning on standards or dropping features. It
+takes time and you'll always find people complaining about it [15]. So yeah, it's exciting we
+don't have to rely on abstraction towers as much as before to make software and that's gonna get
+increasingly common, but there will be friction along the way.
 
 
 ## Reason 2: Energy Costs Increase
 
-The second one is that the cost of running software is increasing.
+Another reason software will get less bloated is that the cost of running software increases.
 
 In 2010, data centers were becoming more common to meet the demands of, you know, every single
 aspect of the economy getting digitalized. Some people got curious about the amount of electricity
