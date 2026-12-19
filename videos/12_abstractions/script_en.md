@@ -50,35 +50,25 @@ of many. That saves development time at the cost of abstraction overhead and dec
 But if coding agents write native implementations rapidly, the benefits evaporate, and, in the case
 of Shopify, that motivated removal of React Native [8].
 
-Getting rid of abstraction layers to have more optimized software has been a thing for a long time.
-For example, Kafka is an event streaming platform that uses the Java virtual machine. Back in the
-90s, the JVM was a really futuristic way to make cross-platform software, but essentially everyone
-now finds it slow and cumbersome. It lingers around for the same reason as COBOL does; to maintain
-legacy projects. So, Redpanda was made as a replacement of Kafka. It's based on C++ instead of Java
-to achieve better performance [9]. I could also name drop DuckDB [10], polars [11], Ruff [12],
-marimo [13]. All these projects try to preserve the same features as older software while achieving
-better performance. More recently, people make coding agents clean up the spyware in smart TVs or
-make a Spotify client that doesn't crash a laptop [14]. AI did not make those things possible, a
-person with a ton of free time could have pulled all those things off in 2018, but that would have
-taken so long most people did not see the point of doing it.
-
-The biggest counterweight to more rapidly implemented software is inertia. In all the new shiny
-projects I shared, the original implementations remain more used than their successors because
-there's a risk of breaking something when switching up dependencies. Adoption is slow and gradual,
-and it's even worse in collaborative projects; like dependency management in Python. That language
-started out as a scripting tool with essentially no support for installing additional packages, so
-the community improvised a variety of tools to fill the void, and they didn't work well together.
-Things are better now because the community took literal years to reach a consensus on how to manage
-dependencies and then enforce it. Rust re-implementations definitely run faster than pure Python
-tools, but often real performance boosts require aligning on standards or dropping features. It
-takes time and you'll always find people complaining about it [15]. So yeah, it's exciting we
-don't have to rely on abstraction towers as much as before to make software and that's gonna get
-increasingly common, but there will be friction along the way.
+Getting rid of abstraction layers to get more optimized software will become increasingly common,
+but it has been a thing for a long time. For example, Kafka is an event streaming platform based on
+the Java virtual machine. Back in the 90s, the JVM was a really futuristic way to make
+cross-platform software, but essentially everyone now finds it slow and cumbersome. It lingers
+around for the same reason as COBOL does; to maintain old projects. So, Redpanda was made as a
+replacement of Kafka. It's based on C++ instead of Java to achieve better performance, but Kafka
+remains more widely used [9]. I could also name drop DuckDB [10], polars [11], Ruff [12], marimo
+[13], uv [14]; they all preserve the features of older software while achieving better performance,
+but the original implementations remain more used than their successors because there's always a
+risk of breaking something when switching up dependencies. People would hesitate to invest in Rust
+rewrites knowing that the new program might not become popular, but now that code is cheap, people
+make coding agents clean up the spyware in smart TVs or make a Spotify client that doesn't crash a
+laptop [15]. And sometimes, a new project might itself get supplanted. People cheered at Rust
+because it's as fast as C++ but safer, and Anthropic might roll out a language that compiles faster
+[16]. This is probably just the beginning, but factors other than development cost contribute to
+make better software, namely the cost of running software.
 
 
-## Reason 2: Energy Costs Increase
-
-Another reason software will get less bloated is that the cost of running software increases.
+## Reason 2: Execution Costs Increase
 
 In 2010, data centers were becoming more common to meet the demands of, you know, every single
 aspect of the economy getting digitalized. Some people got curious about the amount of electricity
@@ -169,8 +159,9 @@ other way is actually the best thing to do.
 - [11] https://pola.rs/
 - [12] https://docs.astral.sh/ruff/
 - [13] https://marimo.io/
-- [14]
-- [15] https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
+- [14] https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html
+- [15]
+- [16] Rattle
 
 
 
