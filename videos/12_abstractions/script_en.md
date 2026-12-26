@@ -28,8 +28,8 @@ better hardware makes up for poor optimization [4], and that's how "software is 
 rapidly than hardware becomes faster" [5]. It's totally realistic to have good, non-bloated
 software. In fact, the developers from the original Electron team at Github made a new editor with
 minimal abstraction overhead. It works great, it's not yet as popular as the editor backed by
-Microsoft, and there are not yet as many features and plugins, but I'm definitely noticing a waxing
-interest for leaner, better built software.
+Microsoft, and there are not yet as many features and plugins, but there's definitely a waxing
+interest for leaner software.
 
 
 ## Reason 1: Development Costs Decrease
@@ -46,29 +46,39 @@ to make development more efficient [7]. Yet, in September 2026, they pulled a 18
 back to native development. React Native has not become suddenly worse within that time, it's just
 that, according to experiments conducted by Shopify, coding agents can now translate code across
 platforms efficiently. The whole point of React Native is to get one shared implementation instead
-of many. That saves development time at the cost of abstraction overhead and decreased performance.
-But if coding agents write native implementations rapidly, the benefits evaporate, and, in the case
+of many, which saves development time at the cost of abstraction overhead and decreased performance.
+If coding agents write native implementations rapidly, the benefits evaporate, and, in the case
 of Shopify, that motivated removal of React Native [8].
 
 Getting rid of abstraction layers to get more optimized software will become increasingly common,
 but it has been a thing for a long time. For example, Kafka is an event streaming platform based on
 the Java virtual machine. Back in the 90s, the JVM was a really futuristic way to make
 cross-platform software, but essentially everyone now finds it slow and cumbersome. It lingers
-around for the same reason as COBOL does; to maintain old projects. So, Redpanda was made as a
-replacement of Kafka. It's based on C++ instead of Java to achieve better performance, but Kafka
-remains more widely used [9]. I could also name drop DuckDB [10], polars [11], Ruff [12], marimo
-[13], uv [14]; they all preserve the features of older software while achieving better performance,
-but the original implementations remain more used than their successors because there's always a
-risk of breaking something when switching up dependencies. People would hesitate to invest in Rust
-rewrites knowing that the new program might not become popular, but now that code is cheap, people
-make coding agents clean up the spyware in smart TVs or make a Spotify client that doesn't crash a
-laptop [15]. And sometimes, a new project might itself get supplanted. People cheered at Rust
-because it's as fast as C++ but safer, and Anthropic might roll out a language that compiles faster
-[16]. This is probably just the beginning, but factors other than development cost contribute to
-make better software, namely the cost of running software.
+around for the same reason COBOL and Perl do; to maintain old projects. So, Redpanda was made as a
+replacement of Kafka. It's based on C++ instead of Java, which lets it achieve better performance,
+but Kafka remains more common, because of inertia and fear of breaking dependencies [9]. I could
+name a bunch of other technologies translated to Rust for improved performance but which don't
+always displace original implementations [10] [11] [12] [13] [14]. People used to be more hesitant
+to invest in rewrites because end users might not adopt it, but it will get more common as coding
+becomes cheaper.
+
+A logical follow-up would be to skip coding entirely and make LLMs output executables directly in
+binary format, at least, according to non-technical tech gurus [15]. There is evidence that frontier
+models can do that for small programs, but it's prohibitively more expensive and inaccurate than
+writing code in a programming language then compiling it deterministically [16]. And that's
+completely expected; LLMs are trained on tokens, not binary, and probabilistic outputs are just
+better suited to compilation. A more promising avenue, at least for now, is to create new
+programming languages adapted to coding agents [17]. Honestly my guess is that Rattle, like Rust, is
+not the endgame, and we'll just keep inventing new languages until the end of time. So abstraction
+as a means to simplify the job of human programmers is becoming irrelevant and that opens the door
+to more efficient software, but that also entails new bottlenecks we hadn't thought about before,
+like how to check correctness at much larger scales.
 
 
 ## Reason 2: Execution Costs Increase
+
+Factors other than development cost contribute to make better software, like the cost of running
+software.
 
 In 2010, data centers were becoming more common to meet the demands of, you know, every single
 aspect of the economy getting digitalized. Some people got curious about the amount of electricity
@@ -109,6 +119,8 @@ Killing OOP - cache concerns
 
 
 ## Reason 4: Moore's Law's Death
+
+// Custom hardware / FPGAs that adapt to programs
 
 Perhaps the most profound reason Wirth's law as we know it is changing is that its hardware
 counterpart doesn't really hold anymore.
